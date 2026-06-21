@@ -4,30 +4,31 @@ const cors = require("cors");
 const app = express();
 
 app.use(cors());
+app.use(express.json());
 
+let users = [
+];
+
+// GET API
 app.get("/api/users", (req, res) => {
-    const users = [
-        {
-            id: 1,
-            name: "Sridar",
-            age: 24,
-            city: "Salem"
-        },
-        {
-            id: 2,
-            name: "Daran",
-            age: 25,
-            city: "Chennai"
-        },
-        {
-            id: 3,
-            name: "Kumar",
-            age: 23,
-            city: "Coimbatore"
-        }
-    ];
-
     res.json(users);
+});
+
+// POST API
+app.post("/api/users", (req, res) => {
+    const newUser = {
+        id: users.length + 1,
+        name: req.body.name,
+        age: req.body.age,
+        city: req.body.city
+    };
+
+    users.push(newUser);
+
+    res.status(201).json({
+        message: "User Added Successfully",
+        user: newUser
+    });
 });
 
 app.listen(5000, () => {
